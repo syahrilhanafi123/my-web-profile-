@@ -16,6 +16,7 @@ contactForm.addEventListener("submit", function (event) {
     const purposeSelect = document.getElementById("purpose")
     const purposeText = purposeSelect.options[purposeSelect.selectedIndex].text;
     const message = document.getElementById("message").value.trim();
+    const phone = document.getElementById("phone").value.trim();
 
     //Clear previous message styling
     message.className = "";
@@ -39,6 +40,15 @@ contactForm.addEventListener("submit", function (event) {
         message.textContent = "Your message must be at least 10 characters long.";
         message.className = "msg-error";
         return;
+    }
+
+    if (phone!== ""){
+        const digitsOnly = phone.replace(/-/g, "");
+        if (!/^(0-9)+$/.test(phone)|| digitsOnly.length < 9){
+            messageBox.textContent = "Please enter a valid phone number.";
+            messageBox.className = "msg-error";
+            return;
+        }
     }
 
     //Success: Show confirmation message and clear the form
